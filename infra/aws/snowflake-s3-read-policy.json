@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:GetObjectVersion"],
+      "Resource": "arn:aws:s3:::<DATA_LAKE_BUCKET>/banking_raw/*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": "arn:aws:s3:::<DATA_LAKE_BUCKET>",
+      "Condition": { "StringLike": { "s3:prefix": ["banking_raw/*"] } }
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt"],
+      "Resource": "arn:aws:kms:<REGION>:<AWS_ACCOUNT_ID>:key/<KMS_KEY_ID>"
+    }
+  ]
+}

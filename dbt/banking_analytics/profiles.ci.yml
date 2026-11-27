@@ -1,0 +1,14 @@
+# Used ONLY by `dbt parse` in CI, which never opens a connection. Values are dummies.
+banking_snowflake:
+  target: ci
+  outputs:
+    ci:
+      type: snowflake
+      account: ci-dummy-account
+      user: ci_dummy
+      password: ci_dummy
+      role: BANKING_DBT_ROLE
+      database: BANKING_DW
+      warehouse: BANKING_DBT_TRANSFORM_WH
+      schema: PUBLIC
+      threads: 1

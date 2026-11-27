@@ -1,0 +1,41 @@
+-- =============================================================================
+-- M22 - Functional role hierarchy (roles only; privileges are granted in 05)
+--
+--   BANKING_READER_ROLE -> BANKING_ANALYTICS_ROLE -> persona roles (analyst, ...)
+--   BANKING_DBT_ROLE  \
+--                      >- BANKING_ORCHESTRATOR_ROLE   (pipeline principal)
+--   BANKING_ML_ROLE   /
+--
+-- Unlike the source guide, BI roles do NOT inherit the dbt write role.
+-- =============================================================================
+USE ROLE SECURITYADMIN;
+
+CREATE ROLE IF NOT EXISTS BANKING_READER_ROLE       COMMENT = 'Read-only on Gold';
+CREATE ROLE IF NOT EXISTS BANKING_ANALYTICS_ROLE    COMMENT = 'BI consumers';
+CREATE ROLE IF NOT EXISTS BANKING_DBT_ROLE          COMMENT = 'dbt transformations (Silver/Gold writer)';
+CREATE ROLE IF NOT EXISTS BANKING_ML_ROLE           COMMENT = 'Snowpark feature store / fraud ML';
+CREATE ROLE IF NOT EXISTS BANKING_ORCHESTRATOR_ROLE COMMENT = 'Airflow service principal';
+
+-- Persona roles referenced by masking / row access policies
+CREATE ROLE IF NOT EXISTS BANKING_ANALYST             COMMENT = 'Analyst: partially masked PII';
+CREATE ROLE IF NOT EXISTS DBT_DEV_ROLE                COMMENT = 'Developer: partially masked PII';
+CREATE ROLE IF NOT EXISTS BANKING_COMPLIANCE_OFFICER  COMMENT = 'Compliance: unmasked PII';
+CREATE ROLE IF NOT EXISTS US_BANKING_ANALYST          COMMENT = 'US jurisdiction rows only';
+CREATE ROLE IF NOT EXISTS EU_BANKING_ANALYST          COMMENT = 'EU jurisdiction rows only';
+CREATE ROLE IF NOT EXISTS GLOBAL_CHIEF_RISK_OFFICER   COMMENT = 'All jurisdictions';
+
+GRANT ROLE BANKING_READER_ROLE    TO ROLE BANKING_ANALYTICS_ROLE;
+GRANT ROLE BANKING_DBT_ROLE       TO ROLE BANKING_ORCHESTRATOR_ROLE;
+GRANT ROLE BANKING_ML_ROLE        TO ROLE BANKING_ORCHESTRATOR_ROLE;
+
+GRANT ROLE BANKING_ANALYTICS_ROLE TO ROLE BANKING_ANALYST;
+GRANT ROLE BANKING_ANALYTICS_ROLE TO ROLE BANKING_COMPLIANCE_OFFICER;
+GRANT ROLE BANKING_ANALYTICS_ROLE TO ROLE US_BANKING_ANALYST;
+GRANT ROLE BANKING_ANALYTICS_ROLE TO ROLE EU_BANKING_ANALYST;
+GRANT ROLE BANKING_ANALYTICS_ROLE TO ROLE GLOBAL_CHIEF_RISK_OFFICER;
+GRANT ROLE BANKING_READER_ROLE    TO ROLE DBT_DEV_ROLE;
+
+-- Best practice: custom roles roll up to SYSADMIN
+GRANT ROLE BANKING_ANALYTICS_ROLE    TO ROLE SYSADMIN;
+GRANT ROLE BANKING_ORCHESTRATOR_ROLE TO ROLE SYSADMIN;
+GRANT ROLE DBT_DEV_ROLE              TO ROLE SYSADMIN;

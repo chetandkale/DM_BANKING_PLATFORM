@@ -1,0 +1,416 @@
+[0m13:46:52.432492 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fd0c4cc6d50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fd0c4e1e6d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fd0c4e1d050>]}
+
+
+============================== 13:46:52.465232 | 6cea055b-3437-4acc-bd0f-4da0cea11748 ==============================
+[0m13:46:52.465232 [info ] [MainThread]: Running with dbt=1.12.7
+[0m13:46:52.466401 [debug] [MainThread]: running dbt with arguments {'invocation_command': 'dbt deps --profiles-dir /tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad', 'log_path': '/home/claude/banking-data-platform/dbt/banking_analytics/logs', 'introspect': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'debug': 'False', 'use_colors': 'True', 'empty': 'None', 'target_path': 'None', 'printer_width': '80', 'version_check': 'True', 'partial_parse': 'True', 'log_format': 'default', 'log_cache_events': 'False', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'static_parser': 'True', 'warn_error': 'None', 'cache_selected_only': 'False', 'profiles_dir': '/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'write_json': 'True', 'fail_fast': 'False', 'use_experimental_parser': 'False', 'send_anonymous_usage_stats': 'True', 'quiet': 'False'}
+[0m13:46:52.621042 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '6cea055b-3437-4acc-bd0f-4da0cea11748', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fd0c4cc7c90>]}
+[0m13:46:52.678503 [debug] [MainThread]: Set downloads directory='/tmp/dbt-downloads-dp2b77fx'
+[0m13:46:52.679433 [debug] [MainThread]: Making package index registry request: GET https://hub.getdbt.com/api/v1/index.json
+[0m13:46:52.718945 [debug] [MainThread]: External call exception: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+[0m13:46:52.719618 [debug] [MainThread]: Retrying external call. Attempt: 0 Max attempts: 5
+[0m13:46:53.720912 [debug] [MainThread]: Making package index registry request: GET https://hub.getdbt.com/api/v1/index.json
+[0m13:46:53.761009 [debug] [MainThread]: External call exception: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+[0m13:46:53.761661 [debug] [MainThread]: Retrying external call. Attempt: 1 Max attempts: 5
+[0m13:46:54.762410 [debug] [MainThread]: Making package index registry request: GET https://hub.getdbt.com/api/v1/index.json
+[0m13:46:55.050454 [debug] [MainThread]: External call exception: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+[0m13:46:55.051148 [debug] [MainThread]: Retrying external call. Attempt: 2 Max attempts: 5
+[0m13:46:56.051952 [debug] [MainThread]: Making package index registry request: GET https://hub.getdbt.com/api/v1/index.json
+[0m13:46:56.340119 [debug] [MainThread]: External call exception: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+[0m13:46:56.340806 [debug] [MainThread]: Retrying external call. Attempt: 3 Max attempts: 5
+[0m13:46:57.341669 [debug] [MainThread]: Making package index registry request: GET https://hub.getdbt.com/api/v1/index.json
+[0m13:46:57.636413 [debug] [MainThread]: External call exception: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+[0m13:46:57.637136 [debug] [MainThread]: Retrying external call. Attempt: 4 Max attempts: 5
+[0m13:46:58.638055 [debug] [MainThread]: Making package index registry request: GET https://hub.getdbt.com/api/v1/index.json
+[0m13:46:58.926297 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+External connection exception occurred: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+[0m13:46:58.934220 [error] [MainThread]: Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1074, in _prepare_proxy
+    conn.connect()
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connection.py", line 844, in connect
+    self._tunnel()
+  File "/usr/lib/python3.11/http/client.py", line 991, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/clients/registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1074, in _prepare_proxy
+    conn.connect()
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connection.py", line 844, in connect
+    self._tunnel()
+  File "/usr/lib/python3.11/http/client.py", line 991, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/clients/registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1074, in _prepare_proxy
+    conn.connect()
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connection.py", line 844, in connect
+    self._tunnel()
+  File "/usr/lib/python3.11/http/client.py", line 991, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/clients/registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1074, in _prepare_proxy
+    conn.connect()
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connection.py", line 844, in connect
+    self._tunnel()
+  File "/usr/lib/python3.11/http/client.py", line 991, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/clients/registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1074, in _prepare_proxy
+    conn.connect()
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connection.py", line 844, in connect
+    self._tunnel()
+  File "/usr/lib/python3.11/http/client.py", line 991, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/clients/registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._prepare_proxy(conn)
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 1074, in _prepare_proxy
+    conn.connect()
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connection.py", line 844, in connect
+    self._tunnel()
+  File "/usr/lib/python3.11/http/client.py", line 991, in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 22, in connection_exception_retry
+    return fn()
+           ^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/clients/registry.py", line 168, in _get_index
+    resp = requests.get(url, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/requests/adapters.py", line 723, in send
+    raise ProxyError(e, request=request)
+requests.exceptions.ProxyError: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/cli/requires.py", line 198, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/cli/requires.py", line 144, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/cli/requires.py", line 277, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/cli/requires.py", line 340, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/cli/main.py", line 481, in deps
+    results = task.run()
+              ^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/task/deps.py", line 289, in run
+    self.lock()
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/task/deps.py", line 261, in lock
+    resolved_deps = resolve_packages(packages, self.project, self.cli_vars)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/deps/resolver.py", line 130, in resolve_packages
+    target = final[package].resolved().fetch_metadata(project, renderer)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/deps/registry.py", line 98, in resolved
+    self._check_in_index()
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/deps/registry.py", line 75, in _check_in_index
+    index = registry.index_cached()
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/utils/utils.py", line 127, in __call__
+    value = self.func(*args)
+            ^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt/clients/registry.py", line 189, in index
+    return connection_exception_retry(get_index_fn, 5)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 36, in connection_exception_retry
+    return connection_exception_retry(fn, max_attempts, attempt + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 36, in connection_exception_retry
+    return connection_exception_retry(fn, max_attempts, attempt + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 36, in connection_exception_retry
+    return connection_exception_retry(fn, max_attempts, attempt + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 2 more times]
+  File "/tmp/claude-0/-home-claude/971dfb09-903e-57af-ad98-6a0e7d6bcaf4/scratchpad/venv-dbt/lib/python3.11/site-packages/dbt_common/utils/connection.py", line 38, in connection_exception_retry
+    raise ConnectionError("External connection exception occurred: " + str(exc))
+dbt_common.exceptions.connection.ConnectionError: External connection exception occurred: HTTPSConnectionPool(host='hub.getdbt.com', port=443): Max retries exceeded with url: /api/v1/index.json (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+[0m13:46:58.936260 [debug] [MainThread]: Resource report: {"command_name": "deps", "command_success": false, "command_wall_clock_time": 6.5993457, "process_in_blocks": "688", "process_kernel_time": 0.215274, "process_mem_max_rss": "134540", "process_out_blocks": "50312", "process_user_time": 3.434904}
+[0m13:46:58.936944 [debug] [MainThread]: Command `dbt deps` failed at 13:46:58.936866 after 6.60 seconds
+[0m13:46:58.937467 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fd0c924a910>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fd0c4a5fdd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7fd0c4b44950>]}
+[0m13:46:58.938013 [debug] [MainThread]: Flushing usage events
+[0m13:46:59.229825 [debug] [MainThread]: An error was encountered while trying to flush usage events

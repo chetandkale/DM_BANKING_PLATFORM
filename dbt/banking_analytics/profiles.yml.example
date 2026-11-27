@@ -1,0 +1,23 @@
+# Copy to ~/.dbt/profiles.yml (never commit a real profile).
+# All values come from environment variables; auth is key-pair only.
+banking_snowflake:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev: &base
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: BANKING_DBT_ROLE
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'BANKING_DW_DEV') }}"
+      warehouse: BANKING_DBT_TRANSFORM_WH
+      schema: PUBLIC
+      threads: 8
+      client_session_keep_alive: false
+      query_tag: dbt_banking_pipeline
+    qa:
+      <<: *base
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'BANKING_DW_QA') }}"
+    prod:
+      <<: *base
+      database: BANKING_DW

@@ -1,0 +1,82 @@
+-- =============================================================================
+-- M4 - Bronze landing zone + auto-ingest Snowpipes
+--
+-- Fixes vs. the source guide:
+--   * METADATA$ columns cannot be column DEFAULTs; they are selected inside the
+--     COPY transformation instead.
+--   * IF NOT EXISTS (not CREATE OR REPLACE) so re-running never drops raw data.
+--   * Customers / accounts get their own Bronze tables (needed by stg_accounts /
+--     stg_customers, which the guide references but never ingests).
+-- =============================================================================
+USE ROLE SYSADMIN;
+USE DATABASE BANKING_DW;
+USE SCHEMA BRONZE_LANDING;
+
+CREATE STAGE IF NOT EXISTS STG_S3_BANKING_RAW
+    STORAGE_INTEGRATION = S3_BANKING_STAGE_INT
+    URL = 's3://<% data_lake_bucket %>/banking_raw/'
+    FILE_FORMAT = (TYPE = 'PARQUET')
+    DIRECTORY = (ENABLE = TRUE);
+
+CREATE TABLE IF NOT EXISTS RAW_TRANSACTIONS (
+    RAW_PAYLOAD         VARIANT       NOT NULL,
+    INGESTED_AT         TIMESTAMP_NTZ NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    STAGED_FILE_NAME    VARCHAR(512),
+    STAGED_FILE_ROW_NUM NUMBER(12, 0)
+)
+CLUSTER BY (TO_DATE(INGESTED_AT))
+DATA_RETENTION_TIME_IN_DAYS = 30;
+
+CREATE TABLE IF NOT EXISTS RAW_ACCOUNTS (
+    RAW_PAYLOAD         VARIANT       NOT NULL,
+    INGESTED_AT         TIMESTAMP_NTZ NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    STAGED_FILE_NAME    VARCHAR(512),
+    STAGED_FILE_ROW_NUM NUMBER(12, 0)
+) DATA_RETENTION_TIME_IN_DAYS = 30;
+
+CREATE TABLE IF NOT EXISTS RAW_CUSTOMERS (
+    RAW_PAYLOAD         VARIANT       NOT NULL,
+    INGESTED_AT         TIMESTAMP_NTZ NOT NULL DEFAULT CURRENT_TIMESTAMP(),
+    STAGED_FILE_NAME    VARCHAR(512),
+    STAGED_FILE_ROW_NUM NUMBER(12, 0)
+) DATA_RETENTION_TIME_IN_DAYS = 30;
+
+CREATE PIPE IF NOT EXISTS PIPE_INGEST_BANKING_TXN
+    AUTO_INGEST = TRUE
+    COMMENT = 'Snowpipe: S3 transactions Parquet -> RAW_TRANSACTIONS'
+AS
+COPY INTO BANKING_DW.BRONZE_LANDING.RAW_TRANSACTIONS
+    (RAW_PAYLOAD, STAGED_FILE_NAME, STAGED_FILE_ROW_NUM)
+FROM (
+    SELECT $1, METADATA$FILENAME, METADATA$FILE_ROW_NUMBER
+    FROM @STG_S3_BANKING_RAW/transactions/
+)
+FILE_FORMAT = (TYPE = 'PARQUET');
+
+CREATE PIPE IF NOT EXISTS PIPE_INGEST_BANKING_ACCOUNTS
+    AUTO_INGEST = TRUE
+    COMMENT = 'Snowpipe: S3 accounts Parquet -> RAW_ACCOUNTS'
+AS
+COPY INTO BANKING_DW.BRONZE_LANDING.RAW_ACCOUNTS
+    (RAW_PAYLOAD, STAGED_FILE_NAME, STAGED_FILE_ROW_NUM)
+FROM (
+    SELECT $1, METADATA$FILENAME, METADATA$FILE_ROW_NUMBER
+    FROM @STG_S3_BANKING_RAW/accounts/
+)
+FILE_FORMAT = (TYPE = 'PARQUET');
+
+CREATE PIPE IF NOT EXISTS PIPE_INGEST_BANKING_CUSTOMERS
+    AUTO_INGEST = TRUE
+    COMMENT = 'Snowpipe: S3 customers Parquet -> RAW_CUSTOMERS'
+AS
+COPY INTO BANKING_DW.BRONZE_LANDING.RAW_CUSTOMERS
+    (RAW_PAYLOAD, STAGED_FILE_NAME, STAGED_FILE_ROW_NUM)
+FROM (
+    SELECT $1, METADATA$FILENAME, METADATA$FILE_ROW_NUMBER
+    FROM @STG_S3_BANKING_RAW/customers/
+)
+FILE_FORMAT = (TYPE = 'PARQUET');
+
+-- The three pipes share ONE notification channel (the account/stage SQS queue).
+-- Copy `notification_channel` into infra/aws/s3-event-notification.json.
+SHOW PIPES IN SCHEMA BANKING_DW.BRONZE_LANDING;

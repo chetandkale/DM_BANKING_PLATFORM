@@ -1,0 +1,9 @@
+version: 2
+models:
+  - name: int_account_ledger
+    description: Settled transactions with signed cashflow and running balance per account.
+    columns:
+      - name: transaction_id
+        tests: [unique, not_null]
+      - name: account_id
+        tests: [not_null]

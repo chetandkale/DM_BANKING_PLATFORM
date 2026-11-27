@@ -1,0 +1,35 @@
+name: banking_analytics
+version: "2.4.0"
+config-version: 2
+profile: banking_snowflake
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Incremental fact re-reads this many hours behind its high watermark so
+  # late-arriving rows are merged rather than silently skipped.
+  fct_lookback_hours: 24
+  overdraft_limit: -500
+
+models:
+  banking_analytics:
+    +on_schema_change: append_new_columns
+    staging:
+      +materialized: view
+      +schema: silver_cleansed
+    intermediate:
+      +materialized: table
+      +schema: silver_cleansed
+    marts:
+      +schema: gold_analytics
+      +materialized: table
+
+# Cost/audit attribution
+query-comment:
+  comment: "dbt {{ node.resource_type if node else 'run' }} {{ node.name if node else '' }}"
+  append: true

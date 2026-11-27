@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fct_daily_transactions
+    description: "Curated incremental banking transaction fact table."
+    columns:
+      - name: transaction_id
+        description: "Primary key identifier for the transaction."
+        tests: [unique, not_null]
+      - name: account_id
+        description: "Foreign key reference to accounts table."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_accounts')
+                field: account_id
+      - name: customer_id
+        tests: [not_null]
+      - name: residence_country
+        description: "Jurisdiction key used by the row access policy."
+        tests: [not_null]
+      - name: gross_transaction_amount
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0.01
+                max_value: 50000000.00
+      - name: transaction_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['DEPOSIT', 'WITHDRAWAL', 'WIRE_IN', 'WIRE_OUT', 'POS_DEBIT', 'FEE', 'REFUND']
+      - name: channel
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['MOBILE', 'ATM', 'BRANCH', 'WEB', 'ACH']
+
+  - name: dim_customers
+    description: "Customer dimension. TAX_IDENTIFIER_SSN is protected by a masking policy."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: tax_identifier_ssn
+        description: "PII - dynamically masked by role."
+        config:
+          meta: {pii: true}
+
+  - name: dim_accounts
+    description: "Account dimension. ACCOUNT_NUMBER is protected by a masking policy."
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: account_number
+        description: "PII - dynamically masked by role."
+        config:
+          meta: {pii: true}
+
+  - name: customer_360
+    description: "One row per customer with account and 30-day activity roll-ups."
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
